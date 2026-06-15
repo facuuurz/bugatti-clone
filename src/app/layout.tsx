@@ -1,20 +1,42 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Bugatti proprietary fonts — self-hosted from the original site, used for
+// fidelity replication of the clone only.
+const bugDisplay = localFont({
+  src: "../../public/fonts/BUGATTIDisplay-Regular.woff2",
+  variable: "--font-bug-display",
+  weight: "400",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const bugText = localFont({
+  src: [
+    { path: "../../public/fonts/BUGATTIText-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/BUGATTIText-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-bug-text",
+  display: "swap",
+});
+
+const bugMono = localFont({
+  src: "../../public/fonts/BUGATTIMonospace-Regular.woff2",
+  variable: "--font-bug-monospace",
+  weight: "400",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Website Clone",
-  description: "Pixel-perfect website clone",
+  title: "Official BUGATTI Website | BUGATTI",
+  description:
+    "Discover the home of BUGATTI. Experience the incomparable nature of the hyper luxury brand and all its offering. From Molsheim to the racetracks.",
+  icons: { icon: "/seo/favicon.svg" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -25,9 +47,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bugDisplay.variable} ${bugText.variable} ${bugMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full bg-black text-white">{children}</body>
     </html>
   );
 }

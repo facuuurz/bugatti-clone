@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   output: "standalone",
+  images: {
+    // Local replication assets (incl. SVG wordmarks) served straight from /public.
+    unoptimized: true,
+    dangerouslyAllowSVG: true,
+  },
 };
 
 export default nextConfig;
